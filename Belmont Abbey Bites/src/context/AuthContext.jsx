@@ -11,7 +11,7 @@ export function useAuth() {
 }
 
 export function AuthProvider({ children }) {
-    const [user, setUser] = user !== null;
+    const [user, setUser] = useState(null);
 
     const isAuthenticated = user !== null;
 
