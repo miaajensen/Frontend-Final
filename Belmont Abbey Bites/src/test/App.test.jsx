@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from '../App';
 import { AppProvider, useAppContext } from '../context/AppContext';
+import { AuthProvider, useAuth } from '../context/AuthContext';
 import CategoryCard from '../components/Category-card';
 import Header from '../components/Header';
 import HomePage from '../pages/HomePage';
@@ -21,7 +22,9 @@ import { getRestaurants } from '../services/geoapify';
 function renderWithProviders(ui, initialEntries = ['/']) {
   return render(
     <MemoryRouter initialEntries={initialEntries}>
-      <AppProvider>{ui}</AppProvider>
+      <AuthProvider>
+        <AppProvider>{ui}</AppProvider>
+      </AuthProvider>
     </MemoryRouter>
   );
 }
@@ -48,6 +51,16 @@ function ContextProbe() {
 function LocationProbe() {
   const location = useLocation();
   return <p data-testid="location">{location.pathname}</p>;
+}
+
+function LoggedInUserProbe() {
+  const { login } = useAuth();
+
+  return (
+    <button type="button" onClick={() => login('mia', 'password')}>
+      Log in
+    </button>
+  );
 }
 
 describe('App components', () => {
@@ -107,8 +120,37 @@ describe('App components', () => {
       </>
     );
 
-    expect(screen.getByRole('heading', { name: 'Favorites' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Welcome Crusader!' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Saved Restaurants' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Welcome to Belmont Abbey Bites!' })).toBeInTheDocument();
+  });
+
+  it("removes a restaurant from the logged-in user's favorites", async () => {
+    localStorage.setItem(
+      'favorites',
+      JSON.stringify([
+        { id: 'restaurant-1', name: 'Campus Cafe', address: '100 Main Street', username: 'mia' },
+        { id: 'restaurant-2', name: 'Other Cafe', address: '200 Main Street', username: 'other' },
+      ])
+    );
+
+    render(
+      <AuthProvider>
+        <AppProvider>
+          <LoggedInUserProbe />
+          <FavoritesPage />
+        </AppProvider>
+      </AuthProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    fireEvent.click(screen.getByRole('button', { name: /Remove from Favorites/ }));
+
+    expect(screen.getByText('You have no saved restaurants. Please add some to your favorites!')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(JSON.parse(localStorage.getItem('favorites'))).toEqual([
+        { id: 'restaurant-2', name: 'Other Cafe', address: '200 Main Street', username: 'other' },
+      ]);
+    });
   });
 
   it('loads restaurants and opens a selected restaurant details page', async () => {
@@ -159,20 +201,22 @@ describe('App components', () => {
 
     render(
       <MemoryRouter initialEntries={['/results']}>
-        <AppProvider>
-          <Routes>
-            <Route
-              path="/results"
-              element={
-                <>
-                  <ResultsHarness />
-                  <CategorySetter>Hidden setter</CategorySetter>
-                </>
-              }
-            />
-            <Route path="/restaurant/:id" element={<RestaurantDetails />} />
-          </Routes>
-        </AppProvider>
+        <AuthProvider>
+          <AppProvider>
+            <Routes>
+              <Route
+                path="/results"
+                element={
+                  <>
+                    <ResultsHarness />
+                    <CategorySetter>Hidden setter</CategorySetter>
+                  </>
+                }
+              />
+              <Route path="/restaurant/:id" element={<RestaurantDetails />} />
+            </Routes>
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>
     );
 
@@ -190,12 +234,14 @@ describe('App components', () => {
   it('renders the main app routes successfully', () => {
     render(
       <MemoryRouter initialEntries={['/favorites']}>
-        <AppProvider>
-          <App />
-        </AppProvider>
+        <AuthProvider>
+          <AppProvider>
+            <App />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('heading', { name: 'Favorites' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Saved Restaurants' })).toBeInTheDocument();
   });
 });

@@ -39,3 +39,117 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
+
+.favorites-page {
+  min-height: calc(100vh - 76px);
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 52px 0 72px;
+  text-align: left;
+}
+
+.favorites-heading {
+  margin: 0 0 26px;
+  color: #151923;
+  font-size: clamp(38px, 5vw, 54px);
+  letter-spacing: -2px;
+}
+
+.restaurants-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.favorite-restaurant-card {
+  display: flex;
+  min-height: 210px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 24px;
+  border: 1px solid #e7e8ec;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(35, 38, 47, 0.06);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.favorite-restaurant-card:hover {
+  transform: translateY(-3px);
+  border-color: #efc3c8;
+  box-shadow: 0 14px 30px rgba(35, 38, 47, 0.1);
+}
+
+.favorite-restaurant-card h3 {
+  margin: 0 0 8px;
+  color: #171b25;
+  font-size: 20px;
+}
+
+.favorite-restaurant-card p {
+  margin: 4px 0;
+  color: #707686;
+  line-height: 1.45;
+}
+
+.favorite-restaurant-card p strong {
+  color: #303644;
+}
+
+.remove-favorite-button,
+.favorite-action-button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #b91c2e;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.remove-favorite-button {
+  margin-top: auto;
+  align-self: center;
+}
+
+.remove-favorite-button:hover,
+.favorite-action-button:hover {
+  transform: translateY(-2px);
+  background: #991b2b;
+  box-shadow: 0 8px 18px rgba(185, 28, 46, 0.2);
+}
+
+.remove-favorite-button:focus-visible,
+.favorite-action-button:focus-visible {
+  outline: 3px solid rgba(185, 28, 46, 0.35);
+  outline-offset: 3px;
+}
+
+.warning-banner {
+  padding: 18px 20px;
+  border: 1px solid #f0d2d5;
+  border-radius: 14px;
+  background: #fff7f7;
+  color: #7d2631;
+  box-shadow: 0 8px 24px rgba(35, 38, 47, 0.04);
+}
+
+@media (max-width: 680px) {
+  .favorites-page {
+    width: calc(100% - 28px);
+    padding: 38px 0 52px;
+  }
+
+  .favorites-heading {
+    font-size: clamp(34px, 9vw, 44px);
+    letter-spacing: -1.5px;
+  }
+
+  .restaurants-list {
+    grid-template-columns: 1fr;
+  }
+}

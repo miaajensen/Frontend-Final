@@ -33,6 +33,11 @@
   color: #303644;
 }
 
+.favorite-action-button {
+  margin-top: 24px;
+  align-self: center;
+}
+
 @media (max-width: 680px) {
   .restaurant-details-page {
     width: calc(100% - 28px);
