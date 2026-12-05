@@ -113,6 +113,35 @@
   font-size: 14px;
 }
 
+.success-message {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #cce8d5;
+  border-radius: 10px;
+  background: #f2fbf5;
+  color: #236b3a;
+  font-size: 14px;
+}
+
+.login-card form > p {
+  margin: 0;
+  color: #717786;
+  font-size: 15px;
+  text-align: center;
+}
+
+.login-card a {
+  color: #a7192a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-card a:hover,
+.login-card a:focus-visible {
+  color: #7d1421;
+  text-decoration: underline;
+}
+
 .demo-accounts {
   margin-top: 28px;
   padding: 16px 18px;
